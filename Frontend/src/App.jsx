@@ -1,0 +1,29 @@
+
+import React from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Home from './pages/home'
+import Login from './pages/login'
+
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import ForgetPassword from './pages/ForgetPassword';
+import EmailVerify from './pages/EmailVerify';
+import NewPassword from './pages/NewPassword';
+
+const App = () => {
+  return (
+    <div className=''>
+      <ToastContainer />
+      <Routes>
+        <Route  path='/' element={<Home/>} />
+        <Route path='/login' element={<Login/>} />
+        <Route path='/forget-password' element={<ForgetPassword/>} />
+        <Route path='/email-verify' element={<EmailVerify/>} />
+        <Route path='/new-password' element={<NewPassword/>} />
+
+       </Routes>      
+    </div>
+  )
+}
+    
+export default App
