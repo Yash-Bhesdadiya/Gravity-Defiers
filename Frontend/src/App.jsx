@@ -1,8 +1,8 @@
 
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
-import Home from './pages/home'
-import Login from './pages/login'
+import Home from './pages/Home'
+import Login from './pages/Login'
 
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -20,6 +20,7 @@ const App = () => {
         <Route path='/forget-password' element={<ForgetPassword/>} />
         <Route path='/email-verify' element={<EmailVerify/>} />
         <Route path='/new-password' element={<NewPassword/>} />
+
 
        </Routes>      
     </div>

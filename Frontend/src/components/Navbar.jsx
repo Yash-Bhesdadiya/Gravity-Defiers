@@ -73,16 +73,13 @@ const Navbar = () => {
      </div>
         
         :
-        <button onClick={() =>navigate('/login')} className='flex ms-4 items-center gap-2 border font-semibold border-gray-500 rounded-full px-6 py-2 text-cyan-900 hover:bg-gray-100 transition-all'>Login <img src={assets.arrow_icon} alt="" /></button>
+        <button onClick={() =>navigate('/login')} className='flex ms-4  items-center gap-2 border font-semibold border-gray-500 rounded-full px-6 py-2 text-cyan-900 hover:bg-gray-100 transition-all'>Login <img src={assets.arrow_icon} alt="" /></button>
         }
 
-        <ul>
-          <li  className="px-4 py-2 font-semibold ">
-          <a href="/">Home</a>
+        <ul className="mt-4">
+          <li  className="px-4 py-2 font-semibold  ">
+          <button onClick={() =>{navigate('/'); setMenuOpen(false);}}   className="flex ms-2"><img src={assets.home_icon} alt=""className='w-6 h-6 me-2' />Home</button>
           </li>
-          {/* <li  onClick={()=>navigate('/login')} className="px-4 py-2 font-semibold  cursor-pointer ">
-          Login
-          </li> */}
           <li className="px-4 py-2 font-semibold ">
             <a href="/about">About</a>
           </li>

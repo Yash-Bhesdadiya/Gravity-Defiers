@@ -4,9 +4,9 @@ export const findUserByEmail = async (email) => {
     return await prisma.user.findUnique({ where: { email } });
 };
 
-export const createUser = async (name, email, hashedPassword) => {
+export const createUser = async (name, email, hashedPassword, role) => {
     return await prisma.user.create({
-        data: { name, email, password: hashedPassword },
+        data: { name, email, password: hashedPassword, role: role || "USER" },
     });
 };
 
@@ -20,6 +20,7 @@ export const getAllUser = async ()=>{
           id: true,
           name: true,
           email: true,
+          role:true
         },
       });
 }

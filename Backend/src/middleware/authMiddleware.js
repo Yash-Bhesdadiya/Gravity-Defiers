@@ -20,7 +20,7 @@ export const verifyToken = async (req, res, next) => {
             return res.status(404).json({ message: "User not found" });
 
         }
-        
+        req.user = decoded;
         next();
     } catch (error) {
         res.status(400).json({ message: "Invalid token", error: error.message });

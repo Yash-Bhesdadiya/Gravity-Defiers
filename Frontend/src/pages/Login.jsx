@@ -19,36 +19,6 @@ const Login = () => {
 
 
 
-  // const onSubmitHandler = async (e) =>{
-  //   try {
-  //     e.preventDefault();
-  //     axios.defaults.withCredentials = true
-
-  //     if (state === 'Sign Up'){
-  //       await axios.post(backendUrl + 'api/auth/signup', {name, email, password}) 
-  //       if (data.success){
-  //         setIsloggedIn(true)
-  //         navigate('/')
-  //       }else{
-  //         toast.error(data.message)
-  //       }
-  //     }else{
-  //       await axios.post(backendUrl + 'api/auth/login', {email, password}) 
-  //       if (data.success){
-  //         setIsloggedIn(true)
-  //         navigate('/')
-  //       }else{
-  //         toast.error(data.message)
-  //       }
-
-  //     }
-
-  //   } catch (error) {
-  //     toast.error(data.message) 
-
-  //   }
-  // }
-
   const onSubmitHandler = async (e) => {
     e.preventDefault();
     axios.defaults.withCredentials = true;
@@ -67,8 +37,13 @@ const Login = () => {
             console.log(isLogin ? "Login successful" : "Signup successful");
             setIsLoggedIn(true);
             getUserData();  
-            navigate('/');  
-        } else {
+            if (data.user?.role === "ADMIN") {
+              navigate('/admin-dashboard');
+          } else {
+              navigate('/');
+          }        
+        }
+        else {
             toast.error(data.message || "Something went wrong!");
         }
     } catch (error) {

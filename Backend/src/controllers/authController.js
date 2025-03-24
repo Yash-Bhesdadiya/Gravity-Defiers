@@ -8,7 +8,7 @@ dotenv.config();
 
 export const signup = async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, role  } = req.body;
 
         if (!name || !email || !password) {
             return res.status(400).json({ message: "All fields are required" });
@@ -20,8 +20,8 @@ export const signup = async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
-        const user = await createUser(name, email, hashedPassword);
-        const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+        const user = await createUser(name, email, hashedPassword, role);
+        const token = jwt.sign({ userId: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
 
         res.cookie('token', token, {
@@ -32,7 +32,7 @@ export const signup = async (req, res) => {
 
         });
 
-        res.status(201).json({ success: true, message: "User registered successfully", user });
+        res.status(201).json({ success: true, message: "User registered successfully", user: { id: user.id, role: user.role } });
 
 
         const mailOptions = {
@@ -54,7 +54,7 @@ export const signup = async (req, res) => {
 
 export const login = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password,role } = req.body;
 
         if (!email || !password) {
             return res.status(400).json({ message: "All fields are required" });
@@ -70,7 +70,7 @@ export const login = async (req, res) => {
             return res.status(400).json({ message: "Invalid credentials" });
         }
 
-        const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+        const token = jwt.sign({ userId: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
 
         res.cookie('token', token, {
@@ -81,7 +81,7 @@ export const login = async (req, res) => {
 
         });
 
-        res.status(200).json({ success: true, message: "Login successful", token });
+        res.status(200).json({ success: true, message: "Login successful", token ,user: { id: user.id, role: user.role }});
     } catch (error) {
         res.status(500).json({ message: "Internal Server Error", error: error.message });
     }
@@ -108,17 +108,11 @@ export const logout = async (req, res) => {
 }
 
 
-
-
-
-
-
-
-
-export const isAuthenticated = async (req, res)=>{
+export const isAuthenticated = async (req, res) => {
     try {
-    return res.json({ success: true });
+        return res.json({ success: true, user: { id: req.userId, role: req.user?.role } });
     } catch (error) {
-    res.json({ success: false, message: error.message });
+        res.json({ success: false, message: error.message });
     }
-    }
+};
+

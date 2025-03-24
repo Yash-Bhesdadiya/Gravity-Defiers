@@ -24,5 +24,12 @@ model user {
   email            String             @unique(map: "User_email_key")
   password         String
   createdAt        DateTime           @default(now())
+  role             Role               @default(USER)
+
   passwordresetotp passwordresetotp[]
+}
+
+enum Role {
+  USER
+  ADMIN
 }
