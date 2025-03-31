@@ -7,6 +7,11 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./routes/authRoutes.js";
 import passwordResetRoutes from "./routes/passwordResetRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import contactRoutes from "./routes/contactRoutes.js";
+import aboutRoutes from "./routes/aboutRoutes.js";
+import footerRoutes from "./routes/footerRoutes.js"
+
+
 
  
 
@@ -25,6 +30,9 @@ app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
 
 app.use("/password-reset", passwordResetRoutes);
+app.use("/contacts", contactRoutes );
+app.use("/about", aboutRoutes);
+app.use("/footer",footerRoutes);
 
 
 

@@ -42,7 +42,7 @@ const DashboardUsers = () => {
   );
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-x-hidden">
       <AdminNavbar />
       <div className="flex flex-grow">
         <AdminSidebar />
@@ -55,15 +55,14 @@ const DashboardUsers = () => {
             placeholder="Search users..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="border rounded-lg px-4 py-2 w-full mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border rounded-lg px-4 py-2 w-full mb-4 focus:outline-none focus:ring-2 focus:ring-cyan-700"
           />
-
           {/* Responsive Table Container */}
           <div className="overflow-x-auto shadow-lg rounded-lg">
             <table className="min-w-full bg-white border border-gray-200">
-              <thead className="bg-gray-800 text-white">
+              <thead className="bg-cyan-800 text-white">
                 <tr>
-                  <th className="p-3 text-left border border-gray-200">ID</th>
+                  <th className="p-3 text-left border border-gray-200">Sr.</th>
                   <th className="p-3 text-left border border-gray-200">Name</th>
                   <th className="p-3 text-left border border-gray-200">Email</th>
                   <th className="p-3 text-left border border-gray-200">Role</th>
@@ -71,12 +70,12 @@ const DashboardUsers = () => {
               </thead>
               <tbody>
                 {filteredUsers?.length > 0 ? (
-                  filteredUsers.map((user) => (
+                  filteredUsers.map((user,index) => (
                     <tr
-                      key={user.id}
+                      key={index}
                       className="border-b border-gray-200 hover:bg-gray-100 transition-all"
                     >
-                      <td className="p-3 border border-gray-200">{user.id}</td>
+                      <td className="p-3 border border-gray-200">{index+1}</td>
                       <td className="p-3 border border-gray-200">{user.name}</td>
                       <td className="p-3 border border-gray-200">{user.email}</td>
                       <td className="p-3 border border-gray-200">

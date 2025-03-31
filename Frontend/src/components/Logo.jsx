@@ -6,10 +6,10 @@ const Logo = () => {
     const navigate = useNavigate()
   return (
     
-      <nav className="flex items-center justify-between my-4 px-4 font-medium bg-white  sm:px-[5vw] md:px-[7vw] lgm:px-[9vw] ">
+      <div className="flex items-center justify-between py-4  font-medium    ">
         
-      <img onClick={()=>navigate('/')} src={assets.logo}  className="w-32 h-32 border-none" alt="Logo" /> 
-    </nav>
+      <img onClick={()=>navigate('/')} src={assets.logo}  className="w-32 h-32 max-sm:h-20 max-sm:w-20 cursor-pointer md:h-28 md:w-28 border-none" alt="Logo" /> 
+    </div>
     
   )
 }

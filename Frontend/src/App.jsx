@@ -9,6 +9,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import ForgetPassword from './pages/ForgetPassword';
 import EmailVerify from './pages/EmailVerify';
 import NewPassword from './pages/NewPassword';
+import About from './pages/About';
+import Contact from './pages/Contact';
 
 const App = () => {
   return (
@@ -20,6 +22,9 @@ const App = () => {
         <Route path='/forget-password' element={<ForgetPassword/>} />
         <Route path='/email-verify' element={<EmailVerify/>} />
         <Route path='/new-password' element={<NewPassword/>} />
+        <Route path='/about' element={<About/>} />
+        <Route path='/contact' element={<Contact/>} />
+
 
 
        </Routes>      

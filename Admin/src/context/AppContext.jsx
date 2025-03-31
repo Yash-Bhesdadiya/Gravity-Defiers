@@ -1,10 +1,13 @@
 import axios from "axios";
 import { createContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 
 export const AppContent = createContext();
  export const AppContextProvider = (props)=>{
+    const navigate = useNavigate();
+
     const backendUrl =  import.meta.env.VITE_BACKEND_URL
 
     const [isLoggedIn, setIsLoggedIn] = useState(false)
@@ -20,12 +23,15 @@ export const AppContent = createContext();
             if (data.success) {
                 setIsLoggedIn(true);
                 getUserData();
+                navigate('/dashboard')
             } else {
                 setIsLoggedIn(false); // Ensure UI updates if user is not logged in
+                navigate('/')
             }
         } catch (error) {
             if (error.response && error.response.status === 401) {
                 setIsLoggedIn(false); // Just update state, don't show an error
+                navigate('/')
             } else {
                 toast.error(error.response?.data?.message || "Something went wrong.");
             }

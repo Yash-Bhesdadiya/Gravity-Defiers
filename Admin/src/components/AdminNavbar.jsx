@@ -24,9 +24,9 @@ const AdminNavbar = () => {
   };
 
   return (
-    <div className="flex items-center w-100%  justify-between bg-cyan-700 px-4 py-3 shadow-md shadow-cyan-900 lg:px-8">
+    <div className="flex items-center w-full  justify-between bg-cyan-700 px-4 py-3 shadow-md shadow-cyan-900 lg:px-8">
       {/* Logo */}
-      <img src={assets.logo} className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl cursor-pointer" onClick={() =>{navigate('/dashboard'); }}  alt="Logo" />
+      <img src={assets.logo} className="w-20 h-20 rounded-3xl cursor-pointer" onClick={() =>{navigate('/dashboard'); }}  alt="Logo" />
 
       {/* Title */}
       <h1 className="text-cyan-100 text-xl sm:text-2xl lg:text-3xl font-semibold text-center cursor-pointer" onClick={() =>{navigate('/dashboard'); }}>

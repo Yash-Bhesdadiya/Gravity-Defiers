@@ -33,3 +33,39 @@ enum Role {
   USER
   ADMIN
 }
+
+model Contact {
+  id            Int     @id @default(autoincrement())
+  officeName    String
+  officeAddress String
+  contactNo     String
+  officeLocation String @db.VarChar(1000)
+}
+model HeadOffice {
+  id            Int     @id @default(autoincrement())
+  headOfficeName    String
+  headOfficeAddress String
+  headOfficeContactNo     String
+  headOfficeLocation String @db.VarChar(1000)
+}
+
+
+model AboutUs {
+  id        Int     @id @default(autoincrement())
+  vision    String  @db.Text
+  mission   String  @db.Text
+  objective String  @db.Text
+}
+
+
+model Footer {
+  id        Int     @id @default(autoincrement())
+  tagline    String  @db.Text
+  companyEmail   String  @db.Text
+  facebook String @db.VarChar(1000)
+  instagram String @db.VarChar(1000)
+  x String @db.VarChar(1000)
+  youtube String @db.VarChar(1000)
+
+}
+

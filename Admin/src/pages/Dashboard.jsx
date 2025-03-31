@@ -4,7 +4,7 @@ import AdminSidebar from '../components/AdminSidebar'
 
 const Dashboard = () => {
   return (
-    <div>
+    <div className='flex flex-col min-h-screen overflow-x-hidden'>
         <AdminNavbar/>
         <div className='flex'>
         <AdminSidebar/>

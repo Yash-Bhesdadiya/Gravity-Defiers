@@ -2,6 +2,8 @@ import React, { useContext, useState } from "react";
 import Logo from "./logo";
 import { useNavigate } from "react-router-dom";
 import { AppContent } from "../context/appContext";
+import { NavLink} from 'react-router-dom'
+
 import { assets } from "../assets/assets";
 import { toast } from "react-toastify";
 import axios from "axios";
@@ -29,10 +31,10 @@ const Navbar = () => {
 
 
   return (
-    <div className="">
+    <div className="flex justify-between ">
       <Logo />
       {/* Mobile Menu Button */}
-      <button onClick={() => setMenuOpen(true)} className="p-4 text-2xl text-cyan-900 focus:outline-none fixed top-10 right-20 z-50">
+      <button onClick={() => setMenuOpen(true)} className="max-sm:px-[5vw]  md:px-[7vw] lg:px-[0vw] py-7 text-2xl text-cyan-100 focus:outline-none  ">
         &#9776;
       </button>
 
@@ -76,18 +78,18 @@ const Navbar = () => {
         <button onClick={() =>navigate('/login')} className='flex ms-4  items-center gap-2 border font-semibold border-gray-500 rounded-full px-6 py-2 text-cyan-900 hover:bg-gray-100 transition-all'>Login <img src={assets.arrow_icon} alt="" /></button>
         }
 
-        <ul className="mt-4">
-          <li  className="px-4 py-2 font-semibold  ">
-          <button onClick={() =>{navigate('/'); setMenuOpen(false);}}   className="flex ms-2"><img src={assets.home_icon} alt=""className='w-6 h-6 me-2' />Home</button>
-          </li>
-          <li className="px-4 py-2 font-semibold ">
-            <a href="/about">About</a>
-          </li>
+        <div className="mt-4 ms-3">
+          <NavLink  className="px-4 py-2 font-semibold  " to="/">
+          <button onClick={() =>{ setMenuOpen(false);}}   className="flex"><img src={assets.home_icon} alt=""className='w-6 h-6 me-2' />Home</button>
+          </NavLink>
+          <NavLink className="px-4 py-2 font-semibold " to="/about">
+          <button onClick={() =>{ setMenuOpen(false);}}   className="flex "><img src={assets.about_icon} alt=""className='w-6 h-6 me-2' />About</button>
+          </NavLink>
           
-          <li className="px-4 py-2 font-semibold">
-            <a href="/contact">Contact</a>
-          </li>
-        </ul>
+          <NavLink className="px-4 py-2 font-semibold" to="/contact">
+          <button onClick={() =>{ setMenuOpen(false);}}   className="flex"><img src={assets.phone_icon} alt=""className='w-6 h-6 me-2' />Contact</button>
+          </NavLink>
+        </div>
 
       </div>
       </div>

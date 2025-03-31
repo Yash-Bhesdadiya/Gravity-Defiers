@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { AppContent } from '../context/appContext';
+import Footer from '../components/Footer';
 
 
 
@@ -36,19 +37,34 @@ const ForgetPassword = () => {
 
 
   return (
-    <div  className="overscroll-none bg-[url('/src/assets/login-background.jpeg')]  bg-cover bg-center mt-3">
-    <Logo />
-        <button onClick={() =>navigate('/login')} className='flex sm:ms-10 md:ms-16 lg:ms-28 mt-10 items-center gap-1 font-semibold bg-opacity-50 bg-cyan-950 rounded-full px-3 py-2 text-white hover:bg-cyan-900 transition-all '><img src={assets.arrow_back} alt=""className='w-6 h-6' />Back</button>
-    
+    <div  className="overscroll-none ">
+<div className='bg-cyan-800  lg:px-[7vw] max-sm:px-[5vw] md:px-[7vw]'>
+         <Logo />
+         </div>
+         
+         
 
 
-     <div className="flex items-center justify-center h-screen  ">
+     <div className="bg-[url('/src/assets/login-background.jpeg')] pt-10  bg-cover bg-center shadow-[inset_0_4px_100px_rgba(0,0,0,0.9)]">
      {/* <img src={assets.login_background}  className="max-w-xl" alt="Logo" /> */}
+     <div className="flex items-center  justify-center h-screen  ">
 
      <div className=" rounded-lg p-6 w-96 shadow-lg   text-cyan-100  bg-cyan-950 bg-opacity-70" >
-       <h2 className="text-3xl text-center font-bold mb-4 text-cyan-500">
+
+      <div className="flex items-center justify-between h-16"> 
+        <button onClick={() => navigate('/login')} className="">
+          <img src={assets.arrow_back} alt="" className="w-6 h-6" />
+        </button>
+      
+        {/* Center the text vertically */}
+        <h2 className="text-3xl text-center font-bold mb-2 text-cyan-500 flex-grow flex justify-center">
         Forget Password?
        </h2>
+      
+        {/* Empty div for spacing */}
+        <div className="w-6"></div> 
+      </div>
+       
        <p className='text-sm text-center text-cyan-200 mb-6'>Enter your registered email address</p>
 
 
@@ -78,8 +94,10 @@ const ForgetPassword = () => {
          </button>
 
        </form>
+       </div>
      </div>
    </div>
+   <Footer/>
    </div>
   )
 }
