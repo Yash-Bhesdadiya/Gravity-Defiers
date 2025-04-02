@@ -51,16 +51,11 @@ const Contact = () => {
          <Navbar />
          <h1 className='text-3xl max-sm:text-2xl max-sm:py-3  py-6 font-bold text-cyan-100 mb-10'>Contact</h1>
          </div>
-         {/* <div className="pb-6 lg:px-[7vw] max-sm:px-[5vw] md:px-[7vw]">
-
          
-     </div> */}
 
 
   <div className="pb-6 lg:px-[7vw] max-sm:px-[5vw] md:px-[7vw]">
-  {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6"> */}
-
-     {/* </div> */}
+ 
 
     {contacts.length === 0 ? (
       <p className="text-center text-gray-500">No office found.</p>

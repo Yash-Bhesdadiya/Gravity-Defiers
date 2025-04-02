@@ -47,7 +47,7 @@ export const updateHeadOffice = async (data) => {
         return await prisma.headOffice.create({ data });
     }
 };
-
+ 
 
 
 

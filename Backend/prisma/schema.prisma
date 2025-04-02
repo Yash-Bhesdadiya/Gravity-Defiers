@@ -16,6 +16,7 @@ model passwordresetotp {
   user      user     @relation(fields: [userId], references: [id], onDelete: Cascade, map: "PasswordResetOTP_userId_fkey")
 
   @@index([userId], map: "PasswordResetOTP_userId_fkey")
+
 }
 
 model user { 
@@ -27,6 +28,8 @@ model user {
   role             Role               @default(USER)
 
   passwordresetotp passwordresetotp[]
+  
+  booking Booking[]
 }
 
 enum Role {
@@ -69,3 +72,90 @@ model Footer {
 
 }
 
+
+// whole tour logic 
+model Tour {
+  id             Int      @id @default(autoincrement())
+  tourName       String
+  duration       Int
+  difficultyId   Int
+  ageGroup       String
+  maxAltitude    Int
+  pickupPrices   TourPickupPrice[]
+  difficulty     Difficulty @relation(fields: [difficultyId], references: [id])
+  availability   TourAvailability[]
+  booking Booking[]
+}
+
+model Difficulty {
+  id             Int      @id @default(autoincrement())
+  level          String   @unique
+  tours          Tour[]
+}
+
+model PickupCity {
+  id             Int      @id @default(autoincrement())
+  cityName       String
+  transportation Transportation[]
+  tourPickupPrices TourPickupPrice[]
+  booking Booking[]
+}
+
+model Transportation {
+  id             Int      @id @default(autoincrement())
+  type           String  // Changed from `mode` to `type`
+  priceAdjustment Float
+  pickupCityId   Int
+  pickupCity     PickupCity @relation(fields: [pickupCityId], references: [id])
+  tours          TourPickupPrice[]
+  booking Booking[]
+}
+
+model TourPickupPrice {
+  id              Int   @id @default(autoincrement())
+  tourId          Int
+  pickupCityId    Int
+  transportationId Int
+  price           Float
+
+  tour            Tour @relation(fields: [tourId], references: [id])
+  pickupCity      PickupCity @relation(fields: [pickupCityId], references: [id])
+  transportation  Transportation @relation(fields: [transportationId], references: [id])
+}
+
+model TourAvailability {
+  id         Int      @id @default(autoincrement())
+  tourId     Int
+  date       DateTime
+  tour       Tour @relation(fields: [tourId], references: [id])
+  booking Booking[]
+}
+
+model Booking {
+  id                Int       @id @default(autoincrement())
+  userId            Int
+  tourId            Int
+  pickupCityId      Int
+  transportationId  Int
+  tourAvailabilityId Int
+  numberOfTravelers Int       @default(1)
+  totalPrice        Float
+  createdAt         DateTime  @default(now())
+
+  user              user      @relation(fields: [userId], references: [id])
+  tour              Tour      @relation(fields: [tourId], references: [id])
+  pickupCity        PickupCity @relation(fields: [pickupCityId], references: [id])
+  transportation    Transportation @relation(fields: [transportationId], references: [id])
+  tourAvailability  TourAvailability @relation(fields: [tourAvailabilityId], references: [id])
+  travelers         Traveler[]
+}
+
+model Traveler {
+  id          Int     @id @default(autoincrement())
+  bookingId   Int
+  name        String
+  age         Int
+  contactNo   String
+
+  booking     Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
