@@ -103,8 +103,8 @@ model PickupCity {
 
 model Transportation {
   id             Int      @id @default(autoincrement())
-  type           String  // Changed from `mode` to `type`
-  priceAdjustment Float
+  type           String 
+  priceAdjustment Float 
   pickupCityId   Int
   pickupCity     PickupCity @relation(fields: [pickupCityId], references: [id])
   tours          TourPickupPrice[]

@@ -3,7 +3,11 @@ import prisma from "../config/prisma.js";
 export const getAllTours = async () => {
     return await prisma.tour.findMany({
         include: {
-            difficulty: true,  // Include difficulty level data
+            difficulty:{
+                select: {
+                    level: true  // Only fetch level instead of id
+                } 
+            } ,  // Include difficulty level data
             availability: true  // Include availability data
         }
     });
@@ -13,7 +17,11 @@ export const getTourById = async (id) => {
     return await prisma.tour.findUnique({
         where: { id: Number(id) },
         include: {
-            difficulty: true,
+            difficulty:{
+                select: {
+                    level: true  // Only fetch level instead of id
+                } 
+            } , 
             availability: true
         }
     });

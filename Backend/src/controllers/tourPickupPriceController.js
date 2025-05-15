@@ -20,7 +20,7 @@ export const fetchTourPickupPriceById = async (req, res) => {
         const tourPickupPrice = await getTourPickupPriceById(req.params.id);
         if (!tourPickupPrice) {
             return res.status(404).json({ error: "Tour pickup price not found" });
-        }
+        } 
         res.json(tourPickupPrice);
     } catch (error) {
         res.status(500).json({ error: "Failed to fetch tour pickup price" });

@@ -29,12 +29,32 @@ export const createTourAvailability = async (tourId, date) => {
 export const updateTourAvailability = async (id, data) => {
     return await prisma.tourAvailability.update({
         where: { id: Number(id) },
-        data
+        data: {
+            tour: { connect: { id: Number(data.tourId) } },
+            date: new Date(data.date)  // make sure to convert to JS Date object
+        }
     });
 };
 
+
+
 export const deleteTourAvailability = async (id) => {
-    return await prisma.tourAvailability.delete({
-        where: { id: Number(id) }
-    });
+    try {
+        return await prisma.tourAvailability.delete({
+            where: { id: Number(id) }
+        });
+    } catch (error) {
+        if (error instanceof Prisma.PrismaClientKnownRequestError) {
+            if (error.code === 'P2025') {
+                // Record not found
+                throw new Error("Tour availability not found");
+            }
+            if (error.code === 'P2003') {
+                // Foreign key constraint failed
+                throw new Error("Cannot delete. It is linked to another record.");
+            }
+        }
+        throw error;  // throw other unexpected errors
+    }
 };
+

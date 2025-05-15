@@ -45,6 +45,13 @@ export const removeTourAvailability = async (req, res) => {
         await deleteTourAvailability(req.params.id);
         res.json({ message: "Tour availability deleted successfully" });
     } catch (error) {
-        res.status(500).json({ error: "Failed to delete tour availability", error:error.message });
+        if (error.message === "Tour availability not found") {
+            return res.status(404).json({ error: error.message });
+        }
+        if (error.message === "Cannot delete. It is linked to another record.") {
+            return res.status(400).json({ error: error.message });
+        }
+        res.status(500).json({ error: "Failed to delete tour availability", error: error.message });
     }
 };
+

@@ -14,7 +14,7 @@ const Contact = () => {
     
     const API_URL = `${backendUrl}/contacts`;
     const API_URL_HEADOFFICE = `${backendUrl}/contacts/head-office`;
-
+ 
 
 
     const [contacts, setContacts] = useState([]);

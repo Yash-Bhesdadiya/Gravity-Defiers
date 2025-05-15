@@ -52,6 +52,6 @@ export const deletePickupCityById = async (req, res) => {
         await deletePickupCity(id);
         res.status(200).json({ message: "Pickup city deleted successfully" });
     } catch (error) {
-        res.status(500).json({ error: "Failed to delete pickup city" });
+        res.status(500).json({ error: "Failed to delete pickup city" , error:error.message});
     }
 };

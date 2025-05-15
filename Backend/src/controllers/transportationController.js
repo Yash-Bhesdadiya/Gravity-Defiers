@@ -51,6 +51,8 @@ export const removeTransportation = async (req, res) => {
         await deleteTransportation(req.params.id);
         res.json({ message: "Transportation deleted successfully" });
     } catch (error) {
+        console.error("❌ Delete error:", error); // Add this line!
         res.status(500).json({ error: "Failed to delete transportation" });
     }
 };
+
