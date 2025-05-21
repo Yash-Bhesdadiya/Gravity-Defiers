@@ -29,20 +29,75 @@ export const fetchTourById = async (req, res) => {
 
 export const createNewTour = async (req, res) => {
     try {
-        const { tourName, duration, difficultyId, ageGroup, maxAltitude } = req.body;
-        const newTour = await createTour(tourName, duration, difficultyId, ageGroup, maxAltitude);
+        const { 
+            tourName, 
+            duration, 
+            difficultyId, 
+            ageGroup, 
+            maxAltitude, 
+            description,
+            basePrice // Added basePrice
+        } = req.body;
+        
+        const files = req.files;
+
+        const newTour = await createTour(
+            tourName,
+            duration,
+            difficultyId,
+            ageGroup,
+            maxAltitude,
+            description,
+            files.coverImage?.[0]?.filename || null,
+            files.image1?.[0]?.filename || null,
+            files.image2?.[0]?.filename || null,
+            files.image3?.[0]?.filename || null,
+            basePrice // Added basePrice
+        );
+
         res.status(201).json(newTour);
     } catch (error) {
-        res.status(500).json({ error: "Failed to create tour" });
+        res.status(500).json({ 
+            error: "Failed to create tour", 
+            message: error.message 
+        });
     }
 };
 
 export const modifyTour = async (req, res) => {
     try {
-        const updatedTour = await updateTour(req.params.id, req.body);
+        const files = req.files;
+        const body = req.body;
+
+        const imageUpdates = {
+            coverImage: files?.coverImage?.[0]?.filename,
+            image1: files?.image1?.[0]?.filename,
+            image2: files?.image2?.[0]?.filename,
+            image3: files?.image3?.[0]?.filename
+        };
+
+        // Only include images that were actually uploaded
+        for (let key in imageUpdates) {
+            if (!imageUpdates[key]) delete imageUpdates[key];
+        }
+
+        const updateData = {
+            ...body,
+            description: body.description,
+            duration: Number(body.duration),
+            difficultyId: Number(body.difficultyId),
+            maxAltitude: Number(body.maxAltitude),
+            ...(body.basePrice && { basePrice: Number(body.basePrice) }), // Added basePrice conversion
+            ...imageUpdates
+        };
+
+        const updatedTour = await updateTour(req.params.id, updateData);
         res.json(updatedTour);
     } catch (error) {
-        res.status(500).json({ error: "Failed to update tour" });
+        res.status(500).json({ 
+            error: "Failed to update tour", 
+            details: error.message 
+        });
     }
 };
 

@@ -13,7 +13,6 @@ import footerRoutes from "./routes/footerRoutes.js";
 import pickupCityRoutes from "./routes/pickupCityRoutes.js";  // Import Pickup City Routes
 import difficultyRoutes from "./routes/difficultyRoutes.js";  // Import Difficulty Routes
 import transportationRoutes from "./routes/transportationRoutes.js";  // Import Transportation Routes
-import tourPickupPriceRoutes from './routes/tourPickupPriceRoutes.js';
 import tourAvailabilityRoutes from './routes/tourAvailabilityRoutes.js';  // Import the new routes
 import tourRoutes from './routes/tourRoutes.js';  // Import the new routes
 import bookingRoutes from "./routes/bookingRoutes.js";
@@ -47,10 +46,11 @@ app.use("/footer",footerRoutes);
 app.use("/api/pickup-cities", pickupCityRoutes);
 app.use("/api/difficulty", difficultyRoutes); // Use Difficulty Routes
 app.use("/api/transportation", transportationRoutes); // Use Transportation Routes
-app.use('/api/tourPickupPrice', tourPickupPriceRoutes);  // Define the route for TourPickupPrice
 app.use('/api/tourAvailability', tourAvailabilityRoutes);  // Define the route for TourAvailability
 app.use('/api/tours', tourRoutes);  // Define the route for Tours
-app.use("/api", bookingRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/uploads", express.static("public/uploads"));
+
 
 
 

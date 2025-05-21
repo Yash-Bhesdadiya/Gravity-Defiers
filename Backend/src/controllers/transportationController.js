@@ -29,11 +29,11 @@ export const fetchTransportationById = async (req, res) => {
 
 export const createNewTransportation = async (req, res) => {
     try {
-        const { type, priceAdjustment, pickupCityId } = req.body;
-        const newTransportation = await createTransportation(type, priceAdjustment, pickupCityId);
+        const { type, priceAdjustment } = req.body;
+        const newTransportation = await createTransportation(type, priceAdjustment);
         res.status(201).json(newTransportation);
     } catch (error) {
-        res.status(500).json({ error: "Failed to create transportation" });
+        res.status(500).json({ error: "Failed to create transportation", error:error.message });
     }
 };
 

@@ -3,7 +3,6 @@ import prisma from "../config/prisma.js";
 // Get all pickup cities
 export const getAllPickupCities = async () => {
     return await prisma.pickupCity.findMany({
-        include: { transportation: true, tourPickupPrices: true }
     });
 };
 
@@ -11,7 +10,6 @@ export const getAllPickupCities = async () => {
 export const getPickupCityById = async (id) => {
     return await prisma.pickupCity.findUnique({
         where: { id: Number(id) },
-        include: { transportation: true, tourPickupPrices: true }
     });
 };
 

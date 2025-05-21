@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE `tour` ADD COLUMN `coverImage` VARCHAR(191) NULL,
+    ADD COLUMN `image1` VARCHAR(191) NULL,
+    ADD COLUMN `image2` VARCHAR(191) NULL,
+    ADD COLUMN `image3` VARCHAR(191) NULL;

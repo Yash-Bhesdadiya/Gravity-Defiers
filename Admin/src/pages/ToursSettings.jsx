@@ -39,7 +39,7 @@ const ToursSettings = () => {
         e.preventDefault();
         try {
           if (editingId) {
-            await axios.patch(`${API_URL_TRANSPORTATION}/${editingIdTransportation}`, payload);
+            await axios.put(`${API_URL_PICKUP_CITY}/${editingId}`, pickupCitiesForm);
           } else {
             await axios.post(API_URL_PICKUP_CITY, pickupCitiesForm);
           }
@@ -136,7 +136,7 @@ const API_URL_DIFFICULTY = `${backendUrl}/api/difficulty`;
 
       const API_URL_TRANSPORTATION = `${backendUrl}/api/transportation`;
       const [transportations, setTransportations] = useState([]);
-      const [transportationForm, setTransportationForm] = useState({type: "", priceAdjustment: "", pickupCityId: ""});
+      const [transportationForm, setTransportationForm] = useState({type: "", priceAdjustment: ""});
       const [editingIdTransportation, setEditingIdTransportation] = useState(null);
 
 
@@ -169,7 +169,7 @@ const API_URL_DIFFICULTY = `${backendUrl}/api/difficulty`;
             await axios.post(API_URL_TRANSPORTATION, transportationForm);
           }
           fetchTransportations();
-          setTransportationForm({ type: "", priceAdjustment: "", pickupCityId: "" });
+          setTransportationForm({ type: "", priceAdjustment: "" });
           setEditingIdTransportation(null);
         } catch (err) {
           console.error("Error saving Transportation:", err);
@@ -179,8 +179,7 @@ const API_URL_DIFFICULTY = `${backendUrl}/api/difficulty`;
       const handleEditTransportation = (item) => {
         setTransportationForm({
           type: item.type,
-          priceAdjustment: item.priceAdjustment,
-          pickupCityId: item.pickupCityId
+          priceAdjustment: item.priceAdjustment
         });
         setEditingIdTransportation(item.id);
       };
@@ -197,67 +196,6 @@ const API_URL_DIFFICULTY = `${backendUrl}/api/difficulty`;
 
 // ---------------------------------------------------------------------------------------------------------------------------
 
-const API_URL_PICKUP_PRICE = `${backendUrl}/api/tourPickupPrice`;
-    const [pickupPrices, setPickupPrices] = useState([]);
-    const [pickupPriceForm, setPickupPriceForm] = useState({
-        tourId: "",
-        pickupCityId: "",
-        transportationId: "",
-        price: ""
-    });
-    const [editingIdPickupPrice, setEditingIdPickupPrice] = useState(null);
-
-    // Fetch Pickup Prices
-    const fetchPickupPrices = async () => {
-      try {
-          const res = await axios.get(API_URL_PICKUP_PRICE);
-          setPickupPrices(res.data);
-      } catch (err) {
-          console.error("Error fetching pickup prices:", err);
-      }
-  };
-
-  useEffect(() => {
-      fetchPickupPrices();
-  }, []);
-
-  // Handle input change
-  const handleChangePickupPrice = (e) => {
-      setPickupPriceForm({ ...pickupPriceForm, [e.target.name]: e.target.value });
-  };
-
-  // Add or Update Pickup Price
-  const handleSubmitPickupPrice = async (e) => {
-      e.preventDefault();
-      try {
-          if (editingIdPickupPrice) {
-              await axios.put(`${API_URL_PICKUP_PRICE}/${editingIdPickupPrice}`, pickupPriceForm);
-          } else {
-              await axios.post(API_URL_PICKUP_PRICE, pickupPriceForm);
-          }
-          fetchPickupPrices();
-          setPickupPriceForm({ tourId: "", pickupCityId: "", transportationId: "", price: "" });
-          setEditingIdPickupPrice(null);
-      } catch (err) {
-          console.error("Error saving pickup price:", err);
-      }
-  };
-
-  // Edit Pickup Price
-  const handleEditPickupPrice = (pickupPrice) => {
-      setPickupPriceForm(pickupPrice);
-      setEditingIdPickupPrice(pickupPrice.id);
-  };
-
-  // Delete Pickup Price
-  const handleDeletePickupPrice = async (id) => {
-      try {
-          await axios.delete(`${API_URL_PICKUP_PRICE}/${id}`);
-          fetchPickupPrices();
-      } catch (err) {
-          console.error("Error deleting pickup price:", err);
-      }
-  };
 
 
 
@@ -367,71 +305,7 @@ useEffect(() => {
 
         </div>
 
-        
-        <div className='p-4 w-full'>
-                        <form onSubmit={handleSubmitPickupPrice} className="flex flex-col gap-4 bg-slate-100 mt-5 p-6 rounded-lg shadow-md w-full max-w-xl max-h-fit  mb-6">
-                            <h1 className="text-3xl max-sm:text-xl md:text-2xl font-bold mb-6">Add Pickup Price</h1>
-
-                            {/* <input type="number" name="tourId" value={pickupPriceForm.tourId} onChange={handleChangePickupPrice} placeholder="Tour ID" className="input-field border border-cyan-900 p-2 " required /> */}
-                            <select
-                                name="tourId"
-                                value={pickupPriceForm.tourId}
-                                onChange={handleChangePickupPrice}
-                                className="border border-cyan-900 p-2"
-                                required
-                              >
-                                <option value="">Select Tour</option>
-                                {tours.map((tour) => (
-                                  <option key={tour.id} value={tour.id}>
-                                    {tour.tourName}
-                                  </option>
-                                ))}
-                              </select>
-                            {/* <input type="number" name="pickupCityId" value={pickupPriceForm.pickupCityId} onChange={handleChangePickupPrice} placeholder="Pickup City ID" className="input-field border border-cyan-900 p-2 " required /> */}
-                            <select name="pickupCityId" value={pickupPriceForm.pickupCityId} onChange={handleChangePickupPrice} className="border border-cyan-900 p-2" required>
-                                <option value="">Select Pickup City</option>
-                                {pickupCities.map(city => (
-                                  <option key={city.id} value={city.id}>{city.cityName}</option>
-                                ))}
-                              </select>
-                            {/* <input type="number" name="transportationId" value={pickupPriceForm.transportationId} onChange={handleChangePickupPrice} placeholder="Transportation ID" className="input-field border border-cyan-900 p-2 " required /> */}
-                            <select name="transportationId" value={pickupPriceForm.transportationId} onChange={handleChangePickupPrice} className="border border-cyan-900 p-2" required>
-                            <option value="">Select Transportation</option>
-                              {transportations.map((t) => (
-                                <option key={t.id} value={t.id}>
-                                  {t.type}
-                                </option>
-                              ))}
-                                </select>
-                            <input type="number" name="price" value={pickupPriceForm.price} onChange={handleChangePickupPrice} placeholder="Price" className="input-field border border-cyan-900 p-2 " required />
-                            <button type="submit" className="w-full bg-cyan-600 hover:bg-cyan-700 transition duration-200 text-white p-2 rounded-md mt-4">
-                                {editingIdPickupPrice ? "Update Price" : "Add Pickup Price"}
-                            </button>
-                        </form>
-
-                        <div className="w-full mt-5 max-w-xl">
-                            {pickupPrices.length === 0 ? (
-                                <p className="text-center text-gray-500">No pickup prices found.</p>
-                            ) : (
-                                pickupPrices.map((pickupPrice) => (
-                                    <div key={pickupPrice.id} className="bg-white p-4 mb-2 rounded-lg shadow flex justify-between items-center">
-                                        <div className='max-w-[70%] flex flex-col gap-2 '>
-                                            <p className="text-gray-600">Tour: {pickupPrice.tour.tourName} | City: {pickupPrice.pickupCity.cityName} | Transportation: {pickupPrice.transportation.type}</p>
-                                            <p className="text-gray-600">Price: {pickupPrice.price}</p>
-                                        </div>
-                                        <div className="flex gap-2">
-                                            <button onClick={() => handleEditPickupPrice(pickupPrice)} className="px-3 py-1 ">
-                                                <img src={assets.edit_icon} className='h-4 w-4' alt="" />
-                                            </button>
-                                            <button onClick={() => handleDeletePickupPrice(pickupPrice.id)} className="px-3 py-1 ">
-                                                <img src={assets.delete_icon} className='h-4 w-4' alt="" />
-                                            </button>
-                                        </div>
-                                    </div>
-                                ))
-                            )}
-                        </div>
-        </div>
+     
 
         <div className='p-4 w-full'>
         <form onSubmit={handleSubmitTransportation} className="flex flex-col gap-4 bg-slate-100 mt-5 p-6 rounded-lg shadow-md w-full max-w-xl max-h-fit  mb-6">
@@ -459,21 +333,7 @@ useEffect(() => {
     required 
   />
 
-  {/* Pickup City */}
-  <select 
-    name="pickupCityId" 
-    value={transportationForm.pickupCityId} 
-    onChange={handleChangeTransportation} 
-    className="border border-cyan-900 p-2" 
-    required
-  >
-    <option value="">Select Pickup City</option>
-    {pickupCities.map((city) => (
-      <option key={city.id} value={city.id}>
-        {city.cityName}
-      </option>
-    ))}
-  </select>
+  
 
   <button type="submit" className="w-full bg-cyan-600 hover:bg-cyan-700 transition duration-200 text-white p-2 rounded-md mt-4">
     {editingIdTransportation ? "Update Transportation" : "Add Transportation"}
@@ -490,7 +350,6 @@ useEffect(() => {
           <div>
             <p className="font-semibold">{item.type}</p>
             <p className="text-gray-600">Adjustment: ₹{item.priceAdjustment}</p>
-            <p className="text-sm text-gray-400">City: {item.pickupCity?.cityName}</p>
             </div>
           <div className="flex gap-2">
             <button onClick={() => handleEditTransportation(item)} className="px-3 py-1">

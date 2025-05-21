@@ -76,12 +76,19 @@ model Footer {
 // whole tour logic 
 model Tour {
   id             Int      @id @default(autoincrement())
+
+  coverImage     String?
+  image1         String?
+  image2         String?
+  image3         String?
+  
   tourName       String
+  description  String? // <-- NEW
+  basePrice      Float?
   duration       Int
   difficultyId   Int
   ageGroup       String
   maxAltitude    Int
-  pickupPrices   TourPickupPrice[]
   difficulty     Difficulty @relation(fields: [difficultyId], references: [id])
   availability   TourAvailability[]
   booking Booking[]
@@ -96,8 +103,6 @@ model Difficulty {
 model PickupCity {
   id             Int      @id @default(autoincrement())
   cityName       String
-  transportation Transportation[]
-  tourPickupPrices TourPickupPrice[]
   booking Booking[]
 }
 
@@ -105,23 +110,9 @@ model Transportation {
   id             Int      @id @default(autoincrement())
   type           String 
   priceAdjustment Float 
-  pickupCityId   Int
-  pickupCity     PickupCity @relation(fields: [pickupCityId], references: [id])
-  tours          TourPickupPrice[]
   booking Booking[]
 }
 
-model TourPickupPrice {
-  id              Int   @id @default(autoincrement())
-  tourId          Int
-  pickupCityId    Int
-  transportationId Int
-  price           Float
-
-  tour            Tour @relation(fields: [tourId], references: [id])
-  pickupCity      PickupCity @relation(fields: [pickupCityId], references: [id])
-  transportation  Transportation @relation(fields: [transportationId], references: [id])
-}
 
 model TourAvailability {
   id         Int      @id @default(autoincrement())

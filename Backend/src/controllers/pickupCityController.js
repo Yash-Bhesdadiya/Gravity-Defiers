@@ -6,7 +6,7 @@ export const fetchAllPickupCities = async (req, res) => {
         const cities = await getAllPickupCities();
         res.json(cities);
     } catch (error) {
-        res.status(500).json({ error: "Failed to fetch pickup cities" });
+        res.status(500).json({ error: "Failed to fetch pickup cities" ,error: error.message });
     }
 };
 

@@ -2,50 +2,35 @@ import prisma from "../config/prisma.js";
 
 export const getAllTransportations = async () => {
     return await prisma.transportation.findMany({
-        include: {
-            pickupCity: {
-                select: {
-                    cityName: true  // Only fetch cityName instead of full city object
-                }
-            } 
-        }
+        
     }); 
 };
 
 export const getTransportationById = async (id) => {
     return await prisma.transportation.findUnique({
         where: { id: Number(id) },
-        include: {
-            pickupCity: {
-                select: {
-                    cityName: true  // Only fetch cityName instead of full city object
-                }
-            }
-        }
+       
     });
 };
 
-export const createTransportation = async (type, priceAdjustment, pickupCityId) => {
+export const createTransportation = async (type, priceAdjustment) => {
     return await prisma.transportation.create({
         data: { 
             type, 
             priceAdjustment: parseFloat(priceAdjustment), 
-            pickupCityId: Number(pickupCityId) 
         }
     });   
 };
 
 export const updateTransportation = async (id, data) => {
-    const { type, priceAdjustment, pickupCityId } = data;
+    const { type, priceAdjustment } = data;
 
     return await prisma.transportation.update({
         where: { id: Number(id) },
         data: {
             type,
-            priceAdjustment: parseFloat(priceAdjustment),
-            pickupCity: {
-                connect: { id: Number(pickupCityId) }
-            }
+            priceAdjustment: parseFloat(priceAdjustment)
+            
         }
     });
 };
