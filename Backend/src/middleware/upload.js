@@ -1,14 +1,14 @@
 import multer from "multer";
 import path from "path";
 
-// Setup disk storage
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "public/uploads/"); // upload path
+    cb(null, "public/uploads/"); 
   },
   filename: function (req, file, cb) {
     const uniqueName = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    cb(null, uniqueName + path.extname(file.originalname)); // e.g., 123456.png
+    cb(null, uniqueName + path.extname(file.originalname)); 
   },
 });
 

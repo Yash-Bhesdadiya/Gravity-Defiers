@@ -83,7 +83,7 @@ model Tour {
   image3         String?
   
   tourName       String
-  description  String? // <-- NEW
+  description  String? 
   basePrice      Float?
   duration       Int
   difficultyId   Int

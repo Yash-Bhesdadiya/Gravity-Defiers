@@ -36,7 +36,7 @@ export const createNewTour = async (req, res) => {
             ageGroup, 
             maxAltitude, 
             description,
-            basePrice // Added basePrice
+            basePrice 
         } = req.body;
         
         const files = req.files;
@@ -52,7 +52,7 @@ export const createNewTour = async (req, res) => {
             files.image1?.[0]?.filename || null,
             files.image2?.[0]?.filename || null,
             files.image3?.[0]?.filename || null,
-            basePrice // Added basePrice
+            basePrice 
         );
 
         res.status(201).json(newTour);
@@ -76,7 +76,6 @@ export const modifyTour = async (req, res) => {
             image3: files?.image3?.[0]?.filename
         };
 
-        // Only include images that were actually uploaded
         for (let key in imageUpdates) {
             if (!imageUpdates[key]) delete imageUpdates[key];
         }

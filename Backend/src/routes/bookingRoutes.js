@@ -3,10 +3,10 @@ import { addBooking, fetchBookings, fetchBookingById, cancelBooking } from "../c
 
 const router = express.Router();
 
-router.post("/", addBooking); // Create booking
-router.get("/", fetchBookings); // Get all bookings
-router.get("/:id", fetchBookingById); // Get single booking
-router.delete("/:id", cancelBooking); // Cancel booking
+router.post("/", addBooking); 
+router.get("/", fetchBookings); 
+router.get("/:id", fetchBookingById); 
+router.delete("/:id", cancelBooking); 
 
 export default router;
  

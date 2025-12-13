@@ -16,7 +16,7 @@ export const createContact = async (officeName, officeAddress, contactNo, office
 
 export const updateContact = async (id, data) => {
     return await prisma.contact.update({
-        where: { id: parseInt(id) }, // Ensure ID is an integer
+        where: { id: parseInt(id) }, 
         data, 
     });
 };

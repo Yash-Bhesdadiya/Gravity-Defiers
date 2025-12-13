@@ -4,7 +4,6 @@ import bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 async function main() {
-    // Hash password before saving
     const hashedPassword = await bcrypt.hash('admin123', 10);
 
     // Seeding admin user

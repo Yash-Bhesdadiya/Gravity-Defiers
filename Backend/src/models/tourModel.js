@@ -52,13 +52,12 @@ export const createTour = async (
             image1,
             image2,
             image3,
-            basePrice: basePrice ? Number(basePrice) : 0 // Added with default value
+            basePrice: basePrice ? Number(basePrice) : 0 
         }
     });
 };
 
 export const updateTour = async (id, data) => {
-    // Convert basePrice to number if it exists in the update data
     if (data.basePrice !== undefined) {
         data.basePrice = Number(data.basePrice);
     }

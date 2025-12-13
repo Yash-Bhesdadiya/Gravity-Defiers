@@ -267,7 +267,7 @@ const handleBookNow = async () => {
                   </div>
 
                   <div className="mb-6">
-                    <h3 className="text-lg font-medium text-gray-700 mb-3">Pickup City</h3>
+                    <h3 className="text-lg font-medium text-gray-700 mb-3">Join us from</h3>
                     <div className="flex flex-wrap gap-3">
                       {pickupCities.map(city => (
                         <button

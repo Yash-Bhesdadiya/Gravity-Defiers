@@ -18,11 +18,6 @@ import tourRoutes from './routes/tourRoutes.js';  // Import the new routes
 import bookingRoutes from "./routes/bookingRoutes.js";
  
 
-
-
-
-
-
  
 
 dotenv.config();
