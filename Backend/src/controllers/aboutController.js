@@ -18,3 +18,7 @@ export const editAboutUs = async (req, res) => {
         res.status(500).json({ error: "Error updating About Us" });
     }
 };
+
+
+
+

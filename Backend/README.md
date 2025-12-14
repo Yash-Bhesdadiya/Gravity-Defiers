@@ -1,1 +1,1 @@
-Tours and travel booking website
+Tours and travel booking website mainly focusing on trekking and hiking events 
