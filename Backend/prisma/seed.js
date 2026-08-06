@@ -8,7 +8,7 @@ async function main() {
 
     // Seeding admin user
     await prisma.user.upsert({
-        where: { email: 'admin@gmail.com' },
+        where: { email: 'yashbhesdadiya2001@gmail.com' },
         update: {},
         create: {
             name: 'Admin',
