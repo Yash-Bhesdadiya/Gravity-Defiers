@@ -83,7 +83,7 @@ const Navbar = () => {
           <button onClick={() =>{ setMenuOpen(false);}}   className="flex"><img src={assets.home_icon} alt=""className='w-6 h-6 me-2' />Home</button>
           </NavLink>
           <NavLink className="px-4 py-2 font-semibold " to="/about">
-          <button onClick={() =>{ setMenuOpen(false);}}   className="flex "><img src={assets.about_icon} alt=""className='w-6 h-6 me-2' />About</button>
+          <button onClick={() =>{ setMenuOpen(false);}}   className="flex "><img src={assets.about_icon} alt=""className='w-6 h-6 me-2' />About Us</button>
           </NavLink>
           
           <NavLink className="px-4 py-2 font-semibold" to="/contact">

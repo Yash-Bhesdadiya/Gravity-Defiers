@@ -27,7 +27,7 @@ const About = () => {
     <div className='overscroll-none '>
       <div className='bg-cyan-800  lg:px-[7vw] max-sm:px-[5vw] md:px-[7vw]'>
          <Navbar />
-         <h1 className='text-3xl max-sm:text-2xl max-sm:py-3 py-6 font-bold text-cyan-100 mb-10'>About</h1>
+         <h1 className='text-3xl max-sm:text-2xl max-sm:py-3 py-6 font-bold text-cyan-100 mb-10'>About Us</h1>
       </div>
          <div className='py-6 lg:px-[7vw] max-sm:px-[5vw] md:px-[7vw]'>
       <div className="mb-6">
